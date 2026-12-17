@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How accurate are LLMs at coding open-ended survey responses? | CatLLM</title>
+  <meta name="description" content="Results from a study of 21 LLMs on four survey questions: agreement with a human consensus, precision, the effect of category definitions and ensembles, and the limits of the evidence." />
+  <link rel="canonical" href="https://catllm.com/guides/llm-accuracy-survey-coding.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Chris Soria" />
+  <meta name="theme-color" content="#161616" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CatLLM" />
+  <meta property="og:title" content="How accurate are LLMs at coding open-ended survey responses?" />
+  <meta property="og:description" content="Results from a study of 21 LLMs on four survey questions: agreement with a human consensus, precision, the effect of category definitions and ensembles, and the limits of the evidence." />
+  <meta property="og:url" content="https://catllm.com/guides/llm-accuracy-survey-coding.html" />
+  <meta property="og:image" content="https://catllm.com/assets/desktop-screenshot.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://catllm.com/guides/llm-accuracy-survey-coding.html#article",
+      "headline": "How accurate are LLMs at coding open-ended survey responses?",
+      "description": "Results from a study of 21 LLMs on four survey questions: agreement with a human consensus, precision, the effect of category definitions and ensembles, and the limits of the evidence.",
+      "url": "https://catllm.com/guides/llm-accuracy-survey-coding.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://catllm.com/#author",
+        "name": "Chris Soria",
+        "url": "https://christophersoria.com"
+      },
+      "about": {
+        "@id": "https://catllm.com/#software"
+      },
+      "isPartOf": {
+        "@id": "https://catllm.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CatLLM",
+          "item": "https://catllm.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://catllm.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How accurate are LLMs at coding open-ended survey responses?",
+          "item": "https://catllm.com/guides/llm-accuracy-survey-coding.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/catllm-mark.png" alt="CatLLM" class="nav-logo-mark" />
+      CatLLM
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#pipeline">Pipeline</a></li>
+      <li><a href="/#packages">Packages</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#compare">Compare</a></li>
+      <li><a href="/guides/" class="is-current">Guides</a></li>
+      <li><a href="/#research">Citation</a></li>
+      <li><a href="/updates.html">Updates</a></li>
+      <li><a href="https://pypi.org/project/cat-llm/" class="nav-cta">Install Package</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="guide">
+  <article class="container guide-inner">
+    <p class="guide-crumbs"><a href="/">CatLLM</a> / <a href="/guides/">Guides</a></p>
+    <h1 class="section-title">How accurate are LLMs at coding open-ended survey responses?</h1>
+    <p class="guide-byline">Chris Soria, UC Berkeley · Updated <time datetime="2026-12-16">December 16, 2026</time></p>
+    <p class="guide-lead">In a study of 21 LLMs on four survey questions, single models given detailed category definitions and an "Other" option agreed with a human consensus on about 90% to 92% of coding decisions, averaged by model tier. The two human coders averaged 97.4%. The models' main error was assigning categories that did not apply (<a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Soria 2026a</a>).</p>
+    <h2 id="numbers">Agreement with human coders</h2><p>The study used 3,208 responses from the UC Berkeley Social Networks Study. Two trained coders coded each response independently and resolved disagreements by discussion. That consensus is the reference. "Accuracy" means agreement with it on each yes/no category decision.</p><div class="table-wrap"><table class="compare-table"><thead><tr><th>Setup</th><th>Lower-tier models</th><th>Mid-tier models</th><th>Top-tier models</th></tr></thead><tbody><tr><th>Short labels</th><td>77.5%</td><td>83.1%</td><td>85.9%</td></tr><tr><th>Detailed definitions</th><td>86.3%</td><td>89.2%</td><td>91.2%</td></tr><tr><th>Detailed definitions, "Other" option, and unanimous vote across the tier</th><td>94.0%</td><td>95.0%</td><td>95.4%</td></tr></tbody></table></div><p class="guide-note">Source: <a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Soria 2026a</a>. The first row uses the full sample. The other rows use 250 responses per question. The best single model, GPT-5, reached 93.2% with definitions and an "Other" option.</p><p>The human figure is an upper bound, because the two coders helped create the consensus they are compared with.</p><h2 id="precision">Why agreement alone is misleading</h2><p>Most categories do not apply to most responses, so a model can agree with the human coders on most decisions and still assign a category wrongly much of the time. With short labels, models found 88% to 90% of the categories the human coders assigned, but only 35% to 45% of the categories the models assigned were correct. Detailed definitions raised that precision to between 49% and 60%.</p><p>A second study compared eight LLMs with human annotators on the same survey. Agreement per category was 82% to 97%, but the best model reproduced the full set of human labels for fewer than 60% of responses. Models assigned 66% more categories per response than the human consensus, and agreement was lower for some demographic groups (<a href="https://osf.io/preprints/socarxiv/85kyd">Soria 2026b</a>).</p><h2 id="improves">What improved the results</h2><ul><li><strong>Detailed definitions.</strong> About 7 percentage points of agreement on average, and 14 to 15 points of precision.</li><li><strong>An "Other" category.</strong> Average agreement rose from 88.8% to 90.0%.</li><li><strong>Unanimous voting across models.</strong> For lower-tier models, precision rose from 53.6% to 82.4%, and the share of human-assigned categories they found fell to 66.7%. A separate study found the gain is concentrated in ambiguous categories, where the false positive rate fell from 50% to 3% (<a href="https://osf.io/preprints/socarxiv/er6mz">Soria 2026c</a>).</li></ul><h2 id="no-help">What did not help</h2><ul><li>Chain-of-thought prompting changed agreement by 0.1 points.</li><li>Labeled examples lowered agreement by 1.1 to 1.2 points.</li><li>Chain-of-verification lowered agreement for three of four models, by 2.1 to 3.3 points.</li><li>Reasoning modes changed most models by less than 1 point.</li></ul><h2 id="difficulty">Results depend on the question</h2><p>With short labels, models averaged 93.4% on reasons for moving and 72.4% on whether respondents could rely on family. Concrete questions were easier than questions with overlapping categories.</p><h2 id="limits">Limits of this evidence</h2><ul><li>The main results come from four English-language questions in one study of one metropolitan area, with six categories each.</li><li>The models were accessed from late 2024 to mid 2025. Newer models may perform differently.</li><li>The author of these studies also wrote CatLLM.</li></ul><p>For your own data, hand-code 50 to 100 responses and compare. The <a href="/guides/classify-open-ended-survey-responses-python.html#validate">Python guide</a> has code for this.</p><h2 id="references">References</h2><ul class="guide-refs"><li>Soria, C. (2026a). <em>Scaling Open-Ended Survey Coding: An LLM Pipeline Where Definitions Do the Heavy Lifting</em>. SocArXiv preprint. <a href="https://osf.io/preprints/socarxiv/gjvcf_v1">osf.io/preprints/socarxiv/gjvcf_v1</a></li><li>Soria, C. (2026b). <em>High Agreement, Different Stories: How LLM Classifiers Reshape Demographic Patterns in Survey Data</em>. SocArXiv preprint. <a href="https://osf.io/preprints/socarxiv/85kyd">osf.io/preprints/socarxiv/85kyd</a></li><li>Soria, C. (2026c). <em>Model Diversity Over Model Size: Unanimous LLM Ensembles Correct Over-Classification in Survey Coding</em>. SocArXiv preprint; accepted for publication in <em>Public Opinion Quarterly</em>. <a href="https://osf.io/preprints/socarxiv/er6mz">osf.io/preprints/socarxiv/er6mz</a></li></ul>
+    <h2 id="related">Related guides</h2>
+    <ul><li><a href="/guides/classify-open-ended-survey-responses-python.html">How to classify open-ended survey responses with an LLM in Python</a></li><li><a href="/guides/classify-open-ended-survey-responses-r.html">How to classify open-ended survey responses with an LLM in R</a></li><li><a href="/guides/find-categories-in-open-ended-responses.html">How to find categories in open-ended survey responses with an LLM</a></li></ul>
+  </article>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">CatLLM</div>
+        <div class="footer-meta" style="margin-top:6px;">
+          Created by <a href="https://christophersoria.com">Chris Soria</a>, UC Berkeley · GPL-3.0 License
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://pypi.org/project/cat-llm/">PyPI</a></li>
+        <li><a href="https://github.com/chrissoria/cat-llm">GitHub</a></li>
+        <li><a href="https://huggingface.co/spaces/CatLLM/survey-classifier">Web App</a></li>
+        <li><a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Preprint</a></li>
+        <li><a href="https://doi.org/10.21105/joss.09678">JOSS</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.19960067">Zenodo</a></li>
+        <li><a href="https://christophersoria.com">Author</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

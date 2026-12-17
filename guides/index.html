@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guides to classifying open-ended text with LLMs | CatLLM</title>
+  <meta name="description" content="Guides to coding open-ended survey responses and other text with LLMs in Python and R: classification, finding categories, accuracy against human coders, and local models." />
+  <link rel="canonical" href="https://catllm.com/guides/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Chris Soria" />
+  <meta name="theme-color" content="#161616" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CatLLM" />
+  <meta property="og:title" content="Guides to classifying open-ended text with LLMs" />
+  <meta property="og:description" content="Guides to coding open-ended survey responses and other text with LLMs in Python and R: classification, finding categories, accuracy against human coders, and local models." />
+  <meta property="og:url" content="https://catllm.com/guides/" />
+  <meta property="og:image" content="https://catllm.com/assets/desktop-screenshot.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://catllm.com/guides/",
+  "name": "Guides to classifying open-ended text with LLMs",
+  "description": "Guides to coding open-ended survey responses and other text with LLMs in Python and R: classification, finding categories, accuracy against human coders, and local models.",
+  "url": "https://catllm.com/guides/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://catllm.com/#website"
+  },
+  "hasPart": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to classify open-ended survey responses with an LLM in Python",
+      "url": "https://catllm.com/guides/classify-open-ended-survey-responses-python.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to classify open-ended survey responses with an LLM in R",
+      "url": "https://catllm.com/guides/classify-open-ended-survey-responses-r.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How accurate are LLMs at coding open-ended survey responses?",
+      "url": "https://catllm.com/guides/llm-accuracy-survey-coding.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to classify text with a local LLM using Ollama and Python",
+      "url": "https://catllm.com/guides/local-llm-text-classification-ollama.html"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to find categories in open-ended survey responses with an LLM",
+      "url": "https://catllm.com/guides/find-categories-in-open-ended-responses.html"
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/catllm-mark.png" alt="CatLLM" class="nav-logo-mark" />
+      CatLLM
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#pipeline">Pipeline</a></li>
+      <li><a href="/#packages">Packages</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#compare">Compare</a></li>
+      <li><a href="/guides/" class="is-current">Guides</a></li>
+      <li><a href="/#research">Citation</a></li>
+      <li><a href="/updates.html">Updates</a></li>
+      <li><a href="https://pypi.org/project/cat-llm/" class="nav-cta">Install Package</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="guide">
+  <div class="container guide-inner">
+    <h1 class="section-title">Guides to classifying open-ended text with LLMs</h1>
+    <p class="guide-lead">Short guides to common tasks, with code for the released CatLLM packages.</p>
+    <ul class="guide-list"><li><a href="/guides/classify-open-ended-survey-responses-python.html">How to classify open-ended survey responses with an LLM in Python</a><p>Code open-ended survey responses into your own categories with an LLM in Python: install cat-survey, write category definitions, classify a column, and check the result against hand-coded responses.</p></li><li><a href="/guides/classify-open-ended-survey-responses-r.html">How to classify open-ended survey responses with an LLM in R</a><p>Use the cat.survey R package to code open-ended survey responses with GPT, Claude, Gemini, or a local model. Covers installation from R-universe, the Python backend, and a worked example.</p></li><li><a href="/guides/llm-accuracy-survey-coding.html">How accurate are LLMs at coding open-ended survey responses?</a><p>Results from a study of 21 LLMs on four survey questions: agreement with a human consensus, precision, the effect of category definitions and ensembles, and the limits of the evidence.</p></li><li><a href="/guides/local-llm-text-classification-ollama.html">How to classify text with a local LLM using Ollama and Python</a><p>Classify survey responses or other text with an LLM that runs on your own computer, using Ollama and the CatLLM Python package. No API key, and the text is not sent to a cloud provider.</p></li><li><a href="/guides/find-categories-in-open-ended-responses.html">How to find categories in open-ended survey responses with an LLM</a><p>Build a coding scheme from open-ended responses when you do not have a codebook: use extract() for a short list of categories or explore() to count how often each theme appears across repeated runs.</p></li></ul>
+    <h2>More examples</h2>
+    <ul>
+      <li><a href="https://github.com/chrissoria/cat-llm/tree/main/examples">Python notebooks on GitHub</a></li>
+      <li><a href="https://christophersoria.com/cat-llm/">R package documentation</a></li>
+      <li><a href="https://github.com/chrissoria/cat-llm/tree/main/stata-package">Stata package</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">CatLLM</div>
+        <div class="footer-meta" style="margin-top:6px;">
+          Created by <a href="https://christophersoria.com">Chris Soria</a>, UC Berkeley · GPL-3.0 License
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://pypi.org/project/cat-llm/">PyPI</a></li>
+        <li><a href="https://github.com/chrissoria/cat-llm">GitHub</a></li>
+        <li><a href="https://huggingface.co/spaces/CatLLM/survey-classifier">Web App</a></li>
+        <li><a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Preprint</a></li>
+        <li><a href="https://doi.org/10.21105/joss.09678">JOSS</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.19960067">Zenodo</a></li>
+        <li><a href="https://christophersoria.com">Author</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

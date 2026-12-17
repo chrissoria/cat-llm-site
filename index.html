@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CatLLM — Reproducible LLM Text Classification</title>
-  <meta name="description" content="An open-source Python & R ecosystem for LLM-powered text classification. Validated against expert human coders, with 88–99% accuracy across survey tasks. Provider-agnostic. Fully local deployment." />
+  <title>CatLLM: classify open-ended survey responses and text with LLMs</title>
+  <meta name="description" content="Open-source Python and R packages for coding open-ended survey responses and other text with LLMs. Works with GPT, Claude, Gemini, and local models through Ollama." />
   <link rel="canonical" href="https://catllm.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Chris Soria" />
-  <meta name="keywords" content="CatLLM, LLM text classification, open-ended survey coding, qualitative coding, large language models, social science, computational social science, Python, R, reproducible research, survey methodology" />
   <meta name="theme-color" content="#161616" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CatLLM" />
-  <meta property="og:title" content="CatLLM — Reproducible LLM Text Classification" />
-  <meta property="og:description" content="Open-source Python & R toolkit for classifying open-ended text with LLMs. 88–99% agreement with expert human coders across 30+ models. Provider-agnostic; runs locally." />
+  <meta property="og:title" content="CatLLM: classify open-ended survey responses and text with LLMs" />
+  <meta property="og:description" content="Open-source Python and R packages for coding open-ended survey responses and other text with LLMs. Works with GPT, Claude, Gemini, and local models through Ollama." />
   <meta property="og:url" content="https://catllm.com/" />
   <meta property="og:image" content="https://catllm.com/assets/desktop-screenshot.png" />
   <meta property="og:image:alt" content="CatLLM desktop app classifying open-ended survey responses." />
@@ -23,8 +22,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CatLLM — Reproducible LLM Text Classification" />
-  <meta name="twitter:description" content="Open-source Python & R toolkit for classifying open-ended text with LLMs. 88–99% agreement with expert human coders. Provider-agnostic; runs locally." />
+  <meta name="twitter:title" content="CatLLM: classify open-ended survey responses and text with LLMs" />
+  <meta name="twitter:description" content="Open-source Python and R packages for coding open-ended survey responses and other text with LLMs. Works with GPT, Claude, Gemini, and local models through Ollama." />
   <meta name="twitter:image" content="https://catllm.com/assets/desktop-screenshot.png" />
   <meta name="twitter:image:alt" content="CatLLM desktop app classifying open-ended survey responses." />
 
@@ -38,15 +37,18 @@
         "@id": "https://catllm.com/#software",
         "name": "CatLLM",
         "alternateName": ["cat-llm", "cat.llm"],
-        "description": "An open-source Python and R toolkit for classifying open-ended text with large language models. Defaults are calibrated against the consensus of double-blind coding by sociologists and demographers, reaching 88–99% agreement with human coders across 30+ LLMs. Compatible with GPT, Gemini, Claude, the Hugging Face Inference API, and Ollama for fully local inference.",
+        "description": "An open-source Python and R toolkit for classifying open-ended text with large language models. Assigns categories to survey responses and other text, finds categories when there is no codebook, and combines several models by vote. Works with GPT, Gemini, Claude, the Hugging Face Inference API, and local models through Ollama.",
         "applicationCategory": "ResearchApplication",
         "operatingSystem": "Cross-platform",
         "url": "https://catllm.com/",
         "license": "https://github.com/chrissoria/cat-llm/blob/main/LICENSE",
-        "codeRepository": "https://github.com/chrissoria/cat-llm",
-        "programmingLanguage": ["Python", "R"],
+        "sameAs": [
+          "https://github.com/chrissoria/cat-llm",
+          "https://pypi.org/project/cat-llm/",
+          "https://doi.org/10.5281/zenodo.15532316"
+        ],
         "downloadUrl": "https://pypi.org/project/cat-llm/",
-        "softwareHelp": "https://github.com/chrissoria/cat-llm#readme",
+        "softwareHelp": "https://catllm.com/guides/",
         "author": { "@id": "https://catllm.com/#author" },
         "maintainer": { "@id": "https://catllm.com/#author" },
         "offers": {
@@ -61,6 +63,7 @@
         "@id": "https://catllm.com/#author",
         "name": "Chris Soria",
         "url": "https://christophersoria.com",
+        "sameAs": "https://orcid.org/0009-0007-3558-5896",
         "affiliation": {
           "@type": "CollegeOrUniversity",
           "name": "University of California, Berkeley"
@@ -69,16 +72,16 @@
       {
         "@type": "ScholarlyArticle",
         "@id": "https://doi.org/10.21105/joss.09678",
-        "name": "CatLLM",
-        "headline": "CatLLM: A reproducible LLM pipeline for classifying open-ended text",
+        "name": "CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images",
+        "headline": "CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images",
+        "datePublished": "2026-05-18",
         "author": { "@id": "https://catllm.com/#author" },
         "isPartOf": {
           "@type": "Periodical",
           "name": "Journal of Open Source Software"
         },
         "identifier": "10.21105/joss.09678",
-        "url": "https://doi.org/10.21105/joss.09678",
-        "sameAs": "https://doi.org/10.5281/zenodo.19960067"
+        "url": "https://doi.org/10.21105/joss.09678"
       },
       {
         "@type": "WebSite",
@@ -115,6 +118,7 @@
       <li><a href="#packages">Packages</a></li>
       <li><a href="#download">Download</a></li>
       <li><a href="#compare">Compare</a></li>
+      <li><a href="/guides/">Guides</a></li>
       <li><a href="#research">Citation</a></li>
       <li><a href="/updates.html">Updates</a></li>
       <li><a href="https://pypi.org/project/cat-llm/" target="_blank" class="nav-cta" data-install-link data-url-python="https://pypi.org/project/cat-llm/" data-url-r="https://chrissoria.r-universe.dev/cat.llm">Install Package</a></li>
@@ -129,7 +133,7 @@
         <h1 class="hero-title">CatLLM</h1>
         <p class="hero-subtitle">A reproducible LLM pipeline for classifying open-ended text.</p>
         <p class="hero-desc">
-          An open-source Python and R toolkit for classifying open-ended text with large language models. For survey classification, defaults are calibrated against the consensus of double-blind coding by sociologists and demographers across multiple datasets, yielding <strong>88% to 99%</strong> agreement with human coders across 30+ LLMs depending on the task (<a href="https://osf.io/preprints/socarxiv/gjvcf_v1" target="_blank" style="color:var(--teal);text-decoration:underline;text-underline-offset:3px;">Soria 2026</a>). The same engine underlies separate packages for other text domains; the toolkit has been used in several academic research papers. Compatible with GPT, Gemini, and Claude, with the Hugging Face Inference API for hosted open-weight models, or with Ollama for fully local inference.
+          An open-source Python and R toolkit for classifying open-ended text with large language models. The defaults come from a study of 21 LLMs on four survey questions, compared with the consensus of two human coders. With detailed category definitions and an "Other" option, single models averaged <strong>90% to 92%</strong> agreement by model tier, and unanimous ensembles reached <strong>94% to 95%</strong> (<a href="https://osf.io/preprints/socarxiv/gjvcf_v1" target="_blank" style="color:var(--teal);text-decoration:underline;text-underline-offset:3px;">Soria 2026</a>). The same engine underlies separate packages for other text domains; the toolkit has been used in several academic research papers. Compatible with GPT, Gemini, and Claude, with the Hugging Face Inference API for hosted open-weight models, or with Ollama for fully local inference.
         </p>
         <div class="hero-citation">
           <span>Soria, C.</span>
@@ -302,7 +306,7 @@
         <span class="pkg-tag">Package</span>
         <div class="pkg-name">cat-pol</div>
         <div class="pkg-domain">Political Text</div>
-        <p class="pkg-desc">17 built-in data sources: municipal ordinances, federal laws, executive orders, presidential speeches, and more. Updated weekly.</p>
+        <p class="pkg-desc">18 built-in data sources: municipal ordinances, federal laws, executive orders, presidential speeches, and more. Updated weekly.</p>
         <div class="pkg-install"
              data-install-pip="pip install cat-pol"
              data-install-r='install.packages("cat.pol", repos = "https://chrissoria.r-universe.dev")'
@@ -589,6 +593,8 @@
         <div class="code-body">
 <div class="code-text"><span class="c-keyword">import</span> catsurvey <span class="c-keyword">as</span> cat
 
+<span class="c-comment"># pip install "cat-survey[embeddings]"</span>
+
 <span class="c-comment"># Step 1: Discover categories</span>
 cats = cat.<span class="c-func">extract</span>(
     input_data=df[<span class="c-string">'responses'</span>],
@@ -619,6 +625,21 @@ results.<span class="c-func">to_csv</span>(<span class="c-string">"coded_respons
 </section>
 
 <!-- Research / Citation -->
+<section class="guides-home" id="guides">
+  <div class="container">
+    <div class="section-label">Guides</div>
+    <h2 class="section-title">Common tasks</h2>
+    <ul class="guides-home-list">
+      <li><a href="/guides/classify-open-ended-survey-responses-python.html">How to classify open-ended survey responses with an LLM in Python</a></li>
+      <li><a href="/guides/classify-open-ended-survey-responses-r.html">How to classify open-ended survey responses with an LLM in R</a></li>
+      <li><a href="/guides/llm-accuracy-survey-coding.html">How accurate are LLMs at coding open-ended survey responses?</a></li>
+      <li><a href="/guides/local-llm-text-classification-ollama.html">How to classify text with a local LLM using Ollama and Python</a></li>
+      <li><a href="/guides/find-categories-in-open-ended-responses.html">How to find categories in open-ended survey responses with an LLM</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Research -->
 <section class="research" id="research">
   <div class="container">
     <div class="research-inner reveal">
@@ -642,7 +663,7 @@ results.<span class="c-func">to_csv</span>(<span class="c-string">"coded_respons
           </div>
           <div style="margin-bottom:10px;">
             <span style="color:var(--text-3);font-size:0.86rem;display:block;margin-bottom:4px;">Studies using CatLLM</span>
-            Soria, C. (2026). <em style="color:var(--text);font-style:italic;">Model Diversity Over Model Size: Unanimous LLM Ensembles Correct Over-Classification in Survey Coding</em>. SocArXiv. <a href="https://osf.io/preprints/socarxiv/er6mz_v1" target="_blank" style="color:var(--teal);text-decoration:underline;text-underline-offset:3px;">osf.io/preprints/socarxiv/er6mz</a>
+            Soria, C. (2026). <em style="color:var(--text);font-style:italic;">Model Diversity Over Model Size: Unanimous LLM Ensembles Correct Over-Classification in Survey Coding</em>. SocArXiv; accepted for publication in <em>Public Opinion Quarterly</em>. <a href="https://osf.io/preprints/socarxiv/er6mz_v1" target="_blank" style="color:var(--teal);text-decoration:underline;text-underline-offset:3px;">osf.io/preprints/socarxiv/er6mz</a>
           </div>
           <div style="margin-bottom:10px;">
             <span style="color:var(--text-3);font-size:0.86rem;display:block;margin-bottom:4px;">Studies using CatLLM</span>
@@ -708,6 +729,7 @@ results.<span class="c-func">to_csv</span>(<span class="c-string">"coded_respons
         </div>
       </div>
       <ul class="footer-links">
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="https://pypi.org/project/cat-llm/" target="_blank">PyPI</a></li>
         <li><a href="https://github.com/chrissoria/cat-llm" target="_blank">GitHub</a></li>
         <li><a href="https://huggingface.co/spaces/CatLLM/survey-classifier" target="_blank">Web App</a></li>

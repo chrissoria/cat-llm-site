@@ -2,12 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://catllm.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/classify-open-ended-survey-responses-python.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/classify-open-ended-survey-responses-r.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/llm-accuracy-survey-coding.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/local-llm-text-classification-ollama.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://catllm.com/guides/find-categories-in-open-ended-responses.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://catllm.com/updates.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

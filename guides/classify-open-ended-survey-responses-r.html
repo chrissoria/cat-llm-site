@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to classify open-ended survey responses with an LLM in R | CatLLM</title>
+  <meta name="description" content="Use the cat.survey R package to code open-ended survey responses with GPT, Claude, Gemini, or a local model. Covers installation from R-universe, the Python backend, and a worked example." />
+  <link rel="canonical" href="https://catllm.com/guides/classify-open-ended-survey-responses-r.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Chris Soria" />
+  <meta name="theme-color" content="#161616" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CatLLM" />
+  <meta property="og:title" content="How to classify open-ended survey responses with an LLM in R" />
+  <meta property="og:description" content="Use the cat.survey R package to code open-ended survey responses with GPT, Claude, Gemini, or a local model. Covers installation from R-universe, the Python backend, and a worked example." />
+  <meta property="og:url" content="https://catllm.com/guides/classify-open-ended-survey-responses-r.html" />
+  <meta property="og:image" content="https://catllm.com/assets/desktop-screenshot.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://catllm.com/guides/classify-open-ended-survey-responses-r.html#article",
+      "headline": "How to classify open-ended survey responses with an LLM in R",
+      "description": "Use the cat.survey R package to code open-ended survey responses with GPT, Claude, Gemini, or a local model. Covers installation from R-universe, the Python backend, and a worked example.",
+      "url": "https://catllm.com/guides/classify-open-ended-survey-responses-r.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://catllm.com/#author",
+        "name": "Chris Soria",
+        "url": "https://christophersoria.com"
+      },
+      "about": {
+        "@id": "https://catllm.com/#software"
+      },
+      "isPartOf": {
+        "@id": "https://catllm.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CatLLM",
+          "item": "https://catllm.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://catllm.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to classify open-ended survey responses with an LLM in R",
+          "item": "https://catllm.com/guides/classify-open-ended-survey-responses-r.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/catllm-mark.png" alt="CatLLM" class="nav-logo-mark" />
+      CatLLM
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#pipeline">Pipeline</a></li>
+      <li><a href="/#packages">Packages</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#compare">Compare</a></li>
+      <li><a href="/guides/" class="is-current">Guides</a></li>
+      <li><a href="/#research">Citation</a></li>
+      <li><a href="/updates.html">Updates</a></li>
+      <li><a href="https://pypi.org/project/cat-llm/" class="nav-cta">Install Package</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="guide">
+  <article class="container guide-inner">
+    <p class="guide-crumbs"><a href="/">CatLLM</a> / <a href="/guides/">Guides</a></p>
+    <h1 class="section-title">How to classify open-ended survey responses with an LLM in R</h1>
+    <p class="guide-byline">Chris Soria, UC Berkeley · Updated <time datetime="2026-12-16">December 16, 2026</time></p>
+    <p class="guide-lead">Install <code>cat.survey</code> from R-universe, set up its Python backend once, and call <code>classify()</code> on a character vector. It returns a data frame with one 0/1 column per category.</p>
+    <h2 id="install">Install</h2><div class="code-block"><div class="code-header"><span class="code-lang">r</span></div><pre class="code-body"><code>install.packages(
+  &quot;cat.survey&quot;,
+  repos = c(&quot;https://chrissoria.r-universe.dev&quot;, &quot;https://cloud.r-project.org&quot;)
+)
+
+# One-time setup of the Python backend (needs Python 3.9 or later)
+reticulate::py_install(&quot;cat-survey&quot;, pip = TRUE)</code></pre></div><p><code>cat.survey</code> is an R interface to the Python package <code>cat-survey</code>, connected through <a href="https://rstudio.github.io/reticulate/">reticulate</a>. You do not need to write Python. Restart R after installing the backend.</p><h2 id="classify">Classify responses</h2><div class="code-block"><div class="code-header"><span class="code-lang">r</span></div><pre class="code-body"><code>library(cat.survey)
+
+responses &lt;- c(
+  &quot;Took a new job in Chicago&quot;,
+  &quot;Wanted to be closer to grandkids&quot;,
+  &quot;Couldn&#x27;t afford rent in the Bay Area&quot;
+)
+
+categories &lt;- c(
+  &quot;Job or school: moved for work, school, a transfer, or retirement.&quot;,
+  &quot;Family: moved to live with or near family or a partner.&quot;,
+  &quot;Housing cost: moved because of rent, price, or affordability.&quot;,
+  &quot;Other: the response does not fit any of the categories above.&quot;
+)
+
+results &lt;- classify(
+  input_data      = responses,
+  categories      = categories,
+  survey_question = &quot;Why did you move?&quot;,
+  user_model      = &quot;gpt-4o&quot;,
+  api_key         = Sys.getenv(&quot;OPENAI_API_KEY&quot;)
+)
+
+# category_1, category_2, ... follow the order of `categories`
+colMeans(results[paste0(&quot;category_&quot;, 1:4)], na.rm = TRUE)</code></pre></div><p>A response can receive more than one category, so the shares can sum to more than 1.</p><h2 id="local">Use a local model</h2><p>To keep responses on your own computer, install <a href="https://ollama.com/download">Ollama</a>, pull a model, and change two arguments. No API key is needed.</p><div class="code-block"><div class="code-header"><span class="code-lang">r</span></div><pre class="code-body"><code>results &lt;- classify(
+  input_data      = responses,
+  categories      = categories,
+  survey_question = &quot;Why did you move?&quot;,
+  user_model      = &quot;qwen2.5:14b&quot;,
+  model_source    = &quot;ollama&quot;
+)</code></pre></div><h2 id="validate">Check the result</h2><p>Hand-code 50 to 100 responses and compare them with the model's codes for each category before you classify the full data set. LLMs tend to assign too many categories (<a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Soria 2026a</a>), so check how often the model is right when it assigns a category, not only overall agreement.</p><h2 id="docs">R documentation</h2><ul><li><a href="https://christophersoria.com/cat-llm/cat.survey/articles/classifying-survey-responses.html">cat.survey vignette</a></li><li><a href="https://christophersoria.com/cat-llm/cat.survey/reference/">cat.survey function reference</a></li><li><a href="https://christophersoria.com/cat-llm/">All eight CatLLM R packages</a></li></ul><h2 id="references">References</h2><ul class="guide-refs"><li>Soria, C. (2026a). <em>Scaling Open-Ended Survey Coding: An LLM Pipeline Where Definitions Do the Heavy Lifting</em>. SocArXiv preprint. <a href="https://osf.io/preprints/socarxiv/gjvcf_v1">osf.io/preprints/socarxiv/gjvcf_v1</a></li><li>Soria, C. (2026). CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images. <em>Journal of Open Source Software</em>, 11(121), 9678. <a href="https://doi.org/10.21105/joss.09678">doi.org/10.21105/joss.09678</a></li></ul>
+    <h2 id="related">Related guides</h2>
+    <ul><li><a href="/guides/classify-open-ended-survey-responses-python.html">How to classify open-ended survey responses with an LLM in Python</a></li><li><a href="/guides/llm-accuracy-survey-coding.html">How accurate are LLMs at coding open-ended survey responses?</a></li><li><a href="/guides/local-llm-text-classification-ollama.html">How to classify text with a local LLM using Ollama and Python</a></li></ul>
+  </article>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">CatLLM</div>
+        <div class="footer-meta" style="margin-top:6px;">
+          Created by <a href="https://christophersoria.com">Chris Soria</a>, UC Berkeley · GPL-3.0 License
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://pypi.org/project/cat-llm/">PyPI</a></li>
+        <li><a href="https://github.com/chrissoria/cat-llm">GitHub</a></li>
+        <li><a href="https://huggingface.co/spaces/CatLLM/survey-classifier">Web App</a></li>
+        <li><a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Preprint</a></li>
+        <li><a href="https://doi.org/10.21105/joss.09678">JOSS</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.19960067">Zenodo</a></li>
+        <li><a href="https://christophersoria.com">Author</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

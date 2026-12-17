@@ -1,0 +1,36 @@
+# CatLLM
+
+> CatLLM is a family of open-source Python and R packages, with a Stata interface, that use large language models to classify open-ended text such as survey responses. It assigns categories to text, finds categories when there is no codebook, and combines several models by vote. Author: Chris Soria, UC Berkeley. License: GPL-3.0-or-later.
+
+- Install in Python: `pip install cat-llm` (all packages) or `pip install cat-survey` (survey responses only)
+- Install in R: `install.packages("cat.llm", repos = c("https://chrissoria.r-universe.dev", "https://cloud.r-project.org"))`
+- Providers: OpenAI, Anthropic, Google, Mistral, Hugging Face, xAI, Perplexity, and local models through Ollama
+- Main functions: `classify()`, `extract()`, `explore()`, `summarize()`, `prompt_tune()`
+- Output: a data frame with one 0/1 column per category
+- Validation: in a study of 21 LLMs on four survey questions, single models with detailed category definitions and an "Other" option averaged 90% to 92% agreement with a human consensus by model tier, and unanimous ensembles reached 94% to 95%. The main error was assigning categories that did not apply. Results vary by question, so check a hand-coded sample.
+
+## Guides
+
+- [Classify open-ended survey responses in Python](https://catllm.com/guides/classify-open-ended-survey-responses-python.html): install, define categories, classify, and validate
+- [Classify open-ended survey responses in R](https://catllm.com/guides/classify-open-ended-survey-responses-r.html): the cat.survey package
+- [How accurate are LLMs at coding survey responses?](https://catllm.com/guides/llm-accuracy-survey-coding.html): agreement, precision, and limits of the evidence
+- [Classify text with a local LLM](https://catllm.com/guides/local-llm-text-classification-ollama.html): Ollama, no API key
+- [Find categories in open-ended responses](https://catllm.com/guides/find-categories-in-open-ended-responses.html): extract() and explore()
+
+## Packages
+
+- [cat-llm](https://github.com/chrissoria/cat-llm): installs all of the packages below
+- [cat-stack](https://github.com/chrissoria/cat-stack): general-purpose engine
+- [cat-survey](https://github.com/chrissoria/cat-survey): survey responses
+- [cat-vader](https://github.com/chrissoria/catvader): social media posts
+- [cat-ademic](https://github.com/chrissoria/cat-ademic): academic papers
+- [cat-pol](https://github.com/chrissoria/cat-pol): political and policy text
+- [cat-cog](https://github.com/chrissoria/cat-cog): scoring of drawings from cognitive tests
+- [cat-web](https://github.com/chrissoria/cat-web): web pages
+- [R documentation](https://christophersoria.com/cat-llm/)
+- [Stata package](https://github.com/chrissoria/cat-llm/tree/main/stata-package)
+
+## Papers
+
+- [CatLLM software paper, Journal of Open Source Software, 2026](https://doi.org/10.21105/joss.09678): cite this for the software
+- [Validation study, SocArXiv preprint, 2026](https://osf.io/preprints/socarxiv/gjvcf_v1)
