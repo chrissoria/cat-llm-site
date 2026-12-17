@@ -127,9 +127,8 @@ results = catstack.classify(
     categories=categories,
     user_model=&quot;qwen2.5:14b&quot;,
     model_source=&quot;ollama&quot;,
-    json_formatter=False,
 )
-print(results)</code></pre></div><p>With Ollama, CatLLM turns on a fallback that repairs malformed model output. The first time, it installs about 1.5 GB of extra packages. <code>json_formatter=False</code> skips this. Rows that cannot be read are then marked as failed in <code>processing_status</code>.</p><h2 id="several">Combine several local models</h2><div class="code-block"><div class="code-header"><span class="code-lang">python</span></div><pre class="code-body"><code>results = catstack.classify(
+print(results)</code></pre></div><p>Rows whose model output cannot be read are marked as failed in <code>processing_status</code>. An optional local model can repair them: <code>json_formatter=True</code> turns it on and, the first time, downloads about 2.5 GB. Versions before cat-stack 2.9.1 did this by default with Ollama unless you passed <code>json_formatter=False</code>.</p><h2 id="several">Combine several local models</h2><div class="code-block"><div class="code-header"><span class="code-lang">python</span></div><pre class="code-body"><code>results = catstack.classify(
     input_data=texts,
     categories=categories,
     models=[
@@ -138,7 +137,6 @@ print(results)</code></pre></div><p>With Ollama, CatLLM turns on a fallback that
         (&quot;llama3.1:8b&quot;, &quot;ollama&quot;, &quot;&quot;),
     ],
     consensus_threshold=&quot;unanimous&quot;,
-    json_formatter=False,
 )</code></pre></div><p>Local models run one after another by default. The CatLLM preprint uses these three models in its worked example. Across the study, requiring unanimous agreement raised precision and lowered recall (<a href="https://osf.io/preprints/socarxiv/gjvcf_v1">Soria 2026a</a>).</p><h2 id="restricted">Restricted data</h2><p>Running a model locally avoids sending text to a model provider. It does not by itself satisfy an ethics protocol or data use agreement, so check those terms. Downloading the model and the Python packages needs an internet connection. Choose a model that runs on your computer, not one that Ollama hosts in its cloud.</p><h2 id="reproducibility">Reproducibility</h2><p>A downloaded open-weight model does not change unless you update it, while a provider can change or retire a hosted model. Record the model tag, the category definitions, and the package version.</p><h2 id="languages">R and Stata</h2><p>The <a href="/guides/classify-open-ended-survey-responses-r.html#local">R package</a> and the <a href="https://github.com/chrissoria/cat-llm/tree/main/stata-package">Stata package</a> also work with Ollama.</p><h2 id="references">References</h2><ul class="guide-refs"><li>Soria, C. (2026a). <em>Scaling Open-Ended Survey Coding: An LLM Pipeline Where Definitions Do the Heavy Lifting</em>. SocArXiv preprint. <a href="https://osf.io/preprints/socarxiv/gjvcf_v1">osf.io/preprints/socarxiv/gjvcf_v1</a></li><li>Soria, C. (2026). CatLLM: A Python package for Generating, Assigning, and Scoring Open-Ended Survey Data and Images. <em>Journal of Open Source Software</em>, 11(121), 9678. <a href="https://doi.org/10.21105/joss.09678">doi.org/10.21105/joss.09678</a></li></ul>
     <h2 id="related">Related guides</h2>
     <ul><li><a href="/guides/classify-open-ended-survey-responses-python.html">How to classify open-ended survey responses with an LLM in Python</a></li><li><a href="/guides/llm-accuracy-survey-coding.html">How accurate are LLMs at coding open-ended survey responses?</a></li><li><a href="/guides/find-categories-in-open-ended-responses.html">How to find categories in open-ended survey responses with an LLM</a></li></ul>
